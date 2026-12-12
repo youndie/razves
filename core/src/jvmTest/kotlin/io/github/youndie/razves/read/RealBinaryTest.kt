@@ -437,14 +437,17 @@ class RealBinaryTest {
         root.walkTopDown().forEach { file ->
             when {
                 file.isFile && file.name.endsWith(".klib") -> {
-                    runCatching {
-                        java.util.zip.ZipFile(file).use { zip ->
-                            zip.entries().asSequence().forEach { entry ->
-                                val marker = entry.name.substringAfterLast("/package_", "")
-                                if (marker.isNotEmpty()) out += marker.substringBefore('/')
+                    // A cache entry that is not a readable zip declares nothing we can see; skipping
+                    // it can only leave rows looking invented, never hide one.
+                    val _ =
+                        runCatching {
+                            java.util.zip.ZipFile(file).use { zip ->
+                                zip.entries().asSequence().forEach { entry ->
+                                    val marker = entry.name.substringAfterLast("/package_", "")
+                                    if (marker.isNotEmpty()) out += marker.substringBefore('/')
+                                }
                             }
                         }
-                    }
                 }
 
                 file.isDirectory && file.name.startsWith("package_") -> {
