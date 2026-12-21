@@ -73,6 +73,22 @@ The reports are not gates: demanding a percentage of automated scenarios is mean
 while nothing is implemented, and an anchor goes stale because of a refactor a machine cannot
 distinguish from a path quoted as obsolete.
 
+## Mutation testing
+
+`core` applies sborka's `io.github.youndie.sborka.mutation` convention, which brings in
+[kaputt](https://github.com/youndie/kaputt) and pins its version. Nothing is instrumented until
+`mutationTest` is named on the command line. Then only the lines changed since `origin/main` get
+mutants, and each mutant runs only the tests that reach it:
+
+```bash
+./gradlew :core:mutationTest -Pmutation.targets=jvm                        # lines changed since origin/main
+./gradlew :core:mutationTest -Pmutation.targets=jvm -Pmutation.since=<sha>~1  # replay a fix
+```
+
+`gradle-plugin` does not apply the convention yet. Its tests run the plugin in a TestKit daemon,
+where kaputt cannot reach a mutant (youndie/kaputt#13). The first run's survivors and that gap are
+in [B-41](backlog/B-41-an-unruled-binary-without-a-hint.md).
+
 ## Coverage map
 
 The list below is **checked** against the files on disk: a document missing here, or an entry with
