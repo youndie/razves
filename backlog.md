@@ -38,12 +38,13 @@ layer, so re-prioritising an item must never move its file.
 
 <!-- BEGIN INDEX -->
 
-## Open (2)
+## Open (3)
 
 | Task | | Priority | Size | Blocked by |
 |---|---|---|---|---|
 | [B-19](docs/backlog/B-19-full-fqn-module-map.md) `[ ]` | Resolve ambiguous packages with a full declaration-to-module map | P3 | L | B-08 |
 | [B-23](docs/backlog/B-23-size-lines-in-the-subjects.md) `[ ]` | Give each subject repository a generated size line | P3 | S | B-17 |
+| [B-41](docs/backlog/B-41-an-unruled-binary-without-a-hint.md) `[ ]` | An unruled binary's message with no hint, and the gradle plugin under mutation testing | P3 | S | - |
 
 ## Closed (38)
 
