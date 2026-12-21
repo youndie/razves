@@ -17,7 +17,7 @@ pluginManagement {
 }
 
 plugins {
-    id("io.github.youndie.sborka.settings") version "0.5.0.142"
+    id("io.github.youndie.sborka.settings") version "0.5.0.151"
 }
 
 // The reader, the grammar and the report model. Everything interesting lives here, with no Gradle
