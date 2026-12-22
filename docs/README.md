@@ -75,8 +75,8 @@ distinguish from a path quoted as obsolete.
 
 ## Mutation testing
 
-`core` applies sborka's `io.github.youndie.sborka.mutation` convention, which brings in
-[kaputt](https://github.com/youndie/kaputt) and pins its version. Nothing is instrumented until
+`core` and `gradle-plugin` apply sborka's `io.github.youndie.sborka.mutation` convention, which
+brings in [kaputt](https://github.com/youndie/kaputt) and pins its version. Nothing is instrumented until
 `mutationTest` is named on the command line. Then only the lines changed since `origin/main` get
 mutants, and each mutant runs only the tests that reach it:
 
@@ -85,9 +85,11 @@ mutants, and each mutant runs only the tests that reach it:
 ./gradlew :core:mutationTest -Pmutation.targets=jvm -Pmutation.since=<sha>~1  # replay a fix
 ```
 
-`gradle-plugin` does not apply the convention yet. Its tests run the plugin in a TestKit daemon,
-where kaputt cannot reach a mutant (youndie/kaputt#13). The first run's survivors and that gap are
-in [B-41](backlog/B-41-an-unruled-binary-without-a-hint.md).
+`gradle-plugin`'s tests run the plugin in a TestKit daemon, which kaputt reaches since
+youndie/kaputt#13. Its baseline alone takes about four minutes, so name the lines with
+`-Pmutation.since`. Three tests that apply razves by coordinate are left out in its
+`build.gradle.kts`: no mutant can fail them. The first runs' survivors are in
+[B-41](backlog/B-41-an-unruled-binary-without-a-hint.md).
 
 ## Coverage map
 

@@ -4,6 +4,7 @@ plugins {
     id("io.github.youndie.sborka.jvm")
     id("io.github.youndie.sborka.lint")
     id("io.github.youndie.sborka.publish")
+    id("io.github.youndie.sborka.mutation")
 }
 
 // What only the build knows: which binary was linked, and which klibs took part. Everything else is
@@ -74,4 +75,15 @@ gradlePlugin {
                 "Attribute a Kotlin/Native binary by origin, package and module, and fail a build when it grows."
         }
     }
+}
+
+// Mutation testing (kaputt, through sborka). The plugin's code runs in TestKit daemons, which kaputt
+// reaches since youndie/kaputt#13. These three tests apply razves by coordinate from
+// `build/test-repository`, a publication of the plugin as it is, so no mutant can fail them.
+mutation {
+    excludeTests.addAll(
+        "io.github.youndie.razves.gradle.SizeReportTaskTest.razvesIsConsumableByCoordinateRatherThanOnlyByClasspath",
+        "io.github.youndie.razves.gradle.SizeReportTaskTest.aProjectWithNoKotlinPluginAppliesRazvesAndSimplyGetsNoSizeTasks",
+        "io.github.youndie.razves.gradle.SizeReportTaskTest.razvesAppliedBeforeTheKotlinPluginStillGetsItsTasks",
+    )
 }
